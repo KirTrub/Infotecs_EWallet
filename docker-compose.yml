@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: infotecs_ewallet_app
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: infotecs_ewallet_db
+    environment:
+      POSTGRES_DB: ewallet_db
+      POSTGRES_USER: ewallet_user
+      POSTGRES_PASSWORD: ewallet
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5431:5432"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+
+networks:
+  ewallet_net:
+    driver: bridge
